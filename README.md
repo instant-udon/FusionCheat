@@ -29,9 +29,27 @@ That's it — the mod is a single self-contained DLL.
 | `F4` | Column Plant | Enables the column-plant board flag. |
 | `F5` | **Cheater** | Dev mode + free plant selection + unlock all Odyssey plants + unlimited sun (999,999,999) + Odyssey shop economy (buying / rerolling **adds** points instead of spending, >= 50k points per zombie kill, zombie modifiers can be skipped in Purgatory). |
 | `F6` | Modifier Search ⚠️ *unstable* | Read-only "glass" window (uGUI) listing every Odyssey modifier, searchable. |
+| `F7` + `0`-`9` | Drop Metal Object | Hold `F7` and press a number to spawn a metal object at the mouse cursor (see list below). |
 | `Insert` | Help ⚠️ *unstable* | Toggles the help overlay. |
 
 > `F1` (Unlimited Sun) was merged into `F5` and removed.
+
+### Metal objects (F7 drop)
+
+| Key | Metal object |
+|-----|--------------|
+| `F7` + `0` | Bucket |
+| `F7` + `1` | Helmet |
+| `F7` + `2` | Jackbox |
+| `F7` + `3` | Pickaxe |
+| `F7` + `4` | Machine |
+| `F7` + `5` | SuperMachine |
+| `F7` + `6` | Jumper |
+| `F7` + `7` | Ladder |
+| `F7` + `8` | IronHead |
+| `F7` + `9` | RedIronHead |
+| `F7` + `-` | Door |
+| `F7` + `=` | PortalHeart |
 
 ## Building from source
 

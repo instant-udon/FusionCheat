@@ -59,6 +59,9 @@ namespace PvZFusionUdonCheats
 
             try { F6Window.Update(); }
             catch (Exception e) { MelonLogger.Warning("[F6] " + e.Message); }
+
+            try { MetalDrop.Update(); }
+            catch (Exception e) { MelonLogger.Warning("[MetalDrop] " + e.Message); }
         }
 
         private void HandleF6()
@@ -105,6 +108,7 @@ namespace PvZFusionUdonCheats
                     "[F4] Column Plant               " + On(ColumnPlant),
                     "[F5] Cheater                     " + On(DeveloperMode),
                     "[F6] Modifier Search             " + On(F6Window.Visible),
+                    "[F7]+0-9 Drop metal object",
                     "[Insert] Toggle this help",
                 };
                 foreach (string line in lines)
