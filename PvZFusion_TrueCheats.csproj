@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>PvZFusion_TrueCheats</AssemblyName>
+    <RootNamespace>PvZFusionTrueCheats</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>CS0436;CS0108;CS0114;CS0649;MSB3277</NoWarn>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <!-- ===== EDIT THIS to your game's "Game Files" folder ===== -->
+    <GameDir>d:\Games\PvZ\Game Files</GameDir>
+    <Il2CppDir>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppDir>
+    <MlDir>$(GameDir)\MelonLoader\net6</MlDir>
+  </PropertyGroup>
+
+  <!-- Referenced assemblies are provided by MelonLoader at runtime; don't copy them. -->
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MlDir)\0Harmony.dll" />
+    <Reference Include="$(MlDir)\MelonLoader.dll" />
+    <Reference Include="$(MlDir)\Il2CppInterop.Runtime.dll" />
+    <Reference Include="$(MlDir)\Il2CppInterop.Common.dll" />
+    <Reference Include="$(Il2CppDir)\*.dll" />
+  </ItemGroup>
+</Project>
