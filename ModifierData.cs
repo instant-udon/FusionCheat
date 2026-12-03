@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Il2Cpp;
 
-namespace PvZFusionTrueCheats
+namespace PvZFusionUdonCheats
 {
     /// <summary>
     /// Builds the list of Odyssey modifier labels (index + name + plant) used by the

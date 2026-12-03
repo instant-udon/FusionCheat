@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Il2Cpp;
 using MelonLoader;
 
-namespace PvZFusionTrueCheats
+namespace PvZFusionUdonCheats
 {
     /// <summary>
     /// Applies the persistent (per-frame) parts of each cheat from OnLateUpdate.

@@ -9,11 +9,11 @@ A MelonLoader cheat / utility mod for **Plants vs. Zombies: Fusion**.
 ## How to install (just drop in the DLL)
 
 1. Install [MelonLoader](https://melonwiki.xyz/) on your game.
-2. Copy **`PvZFusion_TrueCheats.dll`** into your game's `Game Files\Mods\` folder.
+2. Copy **`PvZFusion_UdonCheats.dll`** into your game's `Game Files\Mods\` folder.
 
    Example path:
    ```
-   ...\Plants vs Zombies Fusion\Game Files\Mods\PvZFusion_TrueCheats.dll
+   ...\Plants vs Zombies Fusion\Game Files\Mods\PvZFusion_UdonCheats.dll
    ```
 
 3. Launch the game.
@@ -38,12 +38,12 @@ That's it — the mod is a single self-contained DLL.
 Requirements: **.NET 6 SDK**, plus the `MelonLoader\net6` and `MelonLoader\Il2CppAssemblies`
 folders from your game install.
 
-1. Open `PvZFusion_TrueCheats.csproj` and set `<GameDir>` to your game's `Game Files` folder.
+1. Open `PvZFusion_UdonCheats.csproj` and set `<GameDir>` to your game's `Game Files` folder.
 2. Run:
    ```bash
    dotnet build -c Debug
    ```
-3. Output: `bin\PvZFusion_TrueCheats.dll`.
+3. Output: `bin\PvZFusion_UdonCheats.dll`.
 
 ## Notes
 

@@ -4,11 +4,11 @@ using System.Reflection;
 using HarmonyLib;
 using MelonLoader;
 
-namespace PvZFusionTrueCheats.Util
+namespace PvZFusionUdonCheats.Util
 {
     internal static class PatchRunner
     {
-        private static readonly HarmonyLib.Harmony Harmony = new HarmonyLib.Harmony("pvzfusion.truecheats");
+        private static readonly HarmonyLib.Harmony Harmony = new HarmonyLib.Harmony("pvzfusion.udoncheats");
 
         /// <summary>
         /// Patches every declared method with the given name. Each overload is patched

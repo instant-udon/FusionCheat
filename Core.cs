@@ -1,13 +1,13 @@
 using System;
 using Il2Cpp;
 using MelonLoader;
-using PvZFusionTrueCheats.Patches;
+using PvZFusionUdonCheats.Patches;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(PvZFusionTrueCheats.Core), "PvZ Fusion Cheat", "1.1.0", "Cline")]
+[assembly: MelonInfo(typeof(PvZFusionUdonCheats.Core), "PvZ Fusion Cheat", "1.1.0", "Cline")]
 [assembly: MelonGame("LanPiaoPiao", "PlantsVsZombiesRH")]
 
-namespace PvZFusionTrueCheats
+namespace PvZFusionUdonCheats
 {
     public class Core : MelonMod
     {

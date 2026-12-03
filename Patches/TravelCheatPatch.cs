@@ -2,9 +2,9 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using Il2Cpp;
-using PvZFusionTrueCheats.Util;
+using PvZFusionUdonCheats.Util;
 
-namespace PvZFusionTrueCheats.Patches
+namespace PvZFusionUdonCheats.Patches
 {
     /// <summary>
     /// F5 — Odyssey economy cheats.

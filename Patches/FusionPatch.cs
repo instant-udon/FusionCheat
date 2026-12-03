@@ -2,9 +2,9 @@ using System.Reflection;
 using HarmonyLib;
 using Il2Cpp;
 using MelonLoader;
-using PvZFusionTrueCheats.Util;
+using PvZFusionUdonCheats.Util;
 
-namespace PvZFusionTrueCheats.Patches
+namespace PvZFusionUdonCheats.Patches
 {
     /// <summary>
     /// Fusion cleanup — avoid "ghost plants" / locked tiles after fusing.

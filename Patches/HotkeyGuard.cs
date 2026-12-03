@@ -2,9 +2,9 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
-using PvZFusionTrueCheats.Util;
+using PvZFusionUdonCheats.Util;
 
-namespace PvZFusionTrueCheats.Patches
+namespace PvZFusionUdonCheats.Patches
 {
     /// <summary>
     /// While the F6 window is open, block the game's alphanumeric shortcut keys so

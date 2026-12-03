@@ -4,7 +4,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PvZFusionTrueCheats
+namespace PvZFusionUdonCheats
 {
     /// <summary>
     /// F6 — self-contained uGUI "glass" window (Canvas + Image + Text), designed by
