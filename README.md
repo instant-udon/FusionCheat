@@ -5,7 +5,7 @@ A MelonLoader cheat / utility mod for **Plants vs. Zombies: Fusion**.
 > ⚠️ **Built for PvZ Fusion `4.0.5`.**
 > It may not work correctly on other game versions — the patches target the exact
 > class / method / field names of that build.
-
+> Give this repo a star if you like it ❤️
 ## How to install (just drop in the DLL)
 
 1. Install [MelonLoader](https://melonwiki.xyz/) on your game.
