@@ -5,7 +5,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>PvZFusion_TrueCheats</AssemblyName>
+    <AssemblyName>PvZFusion_Cheat</AssemblyName>
     <RootNamespace>PvZFusionTrueCheats</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
     <OutputPath>bin\</OutputPath>

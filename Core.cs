@@ -4,14 +4,14 @@ using MelonLoader;
 using PvZFusionTrueCheats.Patches;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(PvZFusionTrueCheats.Core), "PvZ Fusion True Cheats", "1.1.0", "Cline")]
+[assembly: MelonInfo(typeof(PvZFusionTrueCheats.Core), "PvZ Fusion Cheat", "1.1.0", "Cline")]
 [assembly: MelonGame("LanPiaoPiao", "PlantsVsZombiesRH")]
 
 namespace PvZFusionTrueCheats
 {
     public class Core : MelonMod
     {
-        public const string ModName = "PvZ Fusion True Cheats";
+        public const string ModName = "PvZ Fusion Cheat";
 
         // Feature toggles. All default OFF.
         public static bool NoCooldown;      // F2

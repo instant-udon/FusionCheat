@@ -1,4 +1,4 @@
-# PvZ Fusion True Cheats
+# PvZ Fusion Cheat
 
 A MelonLoader cheat / utility mod for **Plants vs. Zombies: Fusion**.
 
@@ -28,8 +28,8 @@ That's it — the mod is a single self-contained DLL.
 | `F3` | Plants HP >= 1 | Plants can't die from normal damage — HP can drop but never below 1. Self-destruct / explode / lifetime mechanics still work. |
 | `F4` | Column Plant | Enables the column-plant board flag. |
 | `F5` | **Cheater** | Dev mode + free plant selection + unlock all Odyssey plants + unlimited sun (999,999,999) + Odyssey shop economy (buying / rerolling **adds** points instead of spending, >= 50k points per zombie kill, zombie modifiers can be skipped in Purgatory). |
-| `F6` | Modifier Search | Read-only "glass" window (uGUI) listing every Odyssey modifier, searchable. |
-| `Insert` | Help | Toggles the help overlay. |
+| `F6` | Modifier Search ⚠️ *unstable* | Read-only "glass" window (uGUI) listing every Odyssey modifier, searchable. |
+| `Insert` | Help ⚠️ *unstable* | Toggles the help overlay. |
 
 > `F1` (Unlimited Sun) was merged into `F5` and removed.
 
