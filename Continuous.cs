@@ -38,35 +38,16 @@ namespace PvZFusionUdonCheats
 
         private static void ApplyGodLuck()
         {
+            // Luck removed (too OP) — only keep unlimited reroll.
             try
             {
-                // TGE (Rogue Shooting / The Gods Evolved): luck pinned to mode cap, unlimited reroll.
                 var shooting = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
                 if (shooting != null)
                 {
-                    // Luck is tied to the lucky damage multiplier: pin to the mode cap
-                    // (maxLucky) so it is "nice" without turning plants into one-shots.
-                    if (shooting._lucky < shooting.maxLucky) shooting._lucky = shooting.maxLucky;
-                    if (shooting.Lucky < shooting.maxLucky) shooting.Lucky = shooting.maxLucky;
                     if (shooting.refreshCount < 999) shooting.refreshCount = 999;
                 }
             }
-            catch (Exception e) { LogOnce("GodLuck-TGE", e); }
-
-            try
-            {
-                // Odyssey/Travel luck.
-                TravelMgr mgr = TravelMgr.Instance;
-                if (mgr == null) return;
-                if (mgr.luckyStrike < 999f) mgr.luckyStrike = 999f;
-                if (mgr.luckyDamage < 999f) mgr.luckyDamage = 999f;
-                TravelData data = mgr.data;
-                if (data != null)
-                {
-                    if (data.moreLuckyStrike < 999f) data.moreLuckyStrike = 999f;
-                }
-            }
-            catch (Exception e) { LogOnce("GodLuck", e); }
+            catch (Exception e) { LogOnce("Reroll", e); }
         }
 
         private static void ApplyNoCooldown()
