@@ -48,7 +48,6 @@ namespace PvZFusionUdonCheats
                 if (data != null)
                 {
                     if (data.moreLuckyStrike < 999f) data.moreLuckyStrike = 999f;
-                    if (data.extraRefreshCount < 999) data.extraRefreshCount = 999;
                 }
             }
             catch (Exception e) { LogOnce("GodLuck", e); }

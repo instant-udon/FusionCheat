@@ -121,7 +121,7 @@ namespace PvZFusionUdonCheats.Patches
         private static void ModifyRefrashTimesPrefix(ref int value)
         {
             if (!Core.DeveloperMode) return;
-            if (value < 0) value = 0; // reroll count never decreases
+            if (value < 0) value = -value; // reroll count increases instead of decreasing
         }
     }
 }
