@@ -42,6 +42,10 @@ namespace PvZFusionUdonCheats.Patches
             MethodInfo useMoney = AccessTools.Method(t, nameof(UseMoneyPrefix));
             PatchRunner.PatchAllOverloads(typeof(Board), "GetPoint", getPoint, null);
             PatchRunner.PatchAllOverloads(typeof(Board), "UseMoney", useMoney, null);
+
+            // Gods/Evolve reroll: count never decreases.
+            MethodInfo reroll = AccessTools.Method(t, nameof(ModifyRefrashTimesPrefix));
+            PatchRunner.PatchAllOverloads(typeof(TravelRefresh), "ModifyRefrashTimes", reroll, null);
         }
 
         private static void CapturePrefix()
@@ -112,6 +116,12 @@ namespace PvZFusionUdonCheats.Patches
         {
             if (!Core.DeveloperMode) return;
             value = -value; // spend -> gain
+        }
+
+        private static void ModifyRefrashTimesPrefix(ref int value)
+        {
+            if (!Core.DeveloperMode) return;
+            if (value < 0) value = 0; // reroll count never decreases
         }
     }
 }

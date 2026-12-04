@@ -17,6 +17,7 @@ namespace PvZFusionUdonCheats
         public static void Apply()
         {
             if (Core.DeveloperMode) ApplySun(); // F5 now includes unlimited sun
+            if (Core.DeveloperMode) ApplyGodLuck();
             if (Core.NoCooldown) ApplyNoCooldown();
             if (Core.PlantsInvincible) ApplyClamp();
             if (Core.DeveloperMode || Core.ColumnPlant) ApplyBoardFlags();
@@ -33,6 +34,24 @@ namespace PvZFusionUdonCheats
                 if (b.theSun < SunCap) b.theSun = SunCap;
             }
             catch (Exception e) { LogOnce("Sun", e); }
+        }
+
+        private static void ApplyGodLuck()
+        {
+            try
+            {
+                TravelMgr mgr = TravelMgr.Instance;
+                if (mgr == null) return;
+                if (mgr.luckyStrike < 999f) mgr.luckyStrike = 999f;
+                if (mgr.luckyDamage < 999f) mgr.luckyDamage = 999f;
+                TravelData data = mgr.data;
+                if (data != null)
+                {
+                    if (data.moreLuckyStrike < 999f) data.moreLuckyStrike = 999f;
+                    if (data.extraRefreshCount < 999) data.extraRefreshCount = 999;
+                }
+            }
+            catch (Exception e) { LogOnce("GodLuck", e); }
         }
 
         private static void ApplyNoCooldown()
