@@ -44,7 +44,8 @@ namespace PvZFusionUdonCheats
                 var shooting = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
                 if (shooting != null)
                 {
-                    if (shooting._lucky < shooting.maxLucky) shooting._lucky = shooting.maxLucky;
+                    if (shooting._lucky < 99999f) shooting._lucky = 99999f;
+                    if (shooting.Lucky < 99999f) shooting.Lucky = 99999f;
                     if (shooting.refreshCount < 999) shooting.refreshCount = 999;
                 }
             }

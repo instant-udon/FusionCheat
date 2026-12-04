@@ -17,6 +17,7 @@ namespace PvZFusionUdonCheats.Patches
         private static float _beforePoints;
         private static int _beforeMoney;
         private static long _beforeMoneyCount;
+        private static int _beforeRefreshCount;
 
         public static void Apply()
         {
@@ -46,6 +47,11 @@ namespace PvZFusionUdonCheats.Patches
             // Gods/Evolve reroll: count never decreases.
             MethodInfo reroll = AccessTools.Method(t, nameof(ModifyRefrashTimesPrefix));
             PatchRunner.PatchAllOverloads(typeof(TravelRefresh), "ModifyRefrashTimes", reroll, null);
+
+            // TGE buff reroll: refreshCount increases instead of decreasing.
+            MethodInfo refreshPre = AccessTools.Method(t, nameof(RefreshPrefix));
+            MethodInfo refreshPost = AccessTools.Method(t, nameof(RefreshPostfix));
+            PatchRunner.PatchAllOverloads(typeof(MultipleChoiceMenu), "Refresh", refreshPre, refreshPost);
         }
 
         private static void CapturePrefix()
@@ -122,6 +128,25 @@ namespace PvZFusionUdonCheats.Patches
         {
             if (!Core.DeveloperMode) return;
             if (value < 0) value = -value; // reroll count increases instead of decreasing
+        }
+
+        private static void RefreshPrefix()
+        {
+            var s = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
+            _beforeRefreshCount = (s != null) ? s.refreshCount : 0;
+        }
+
+        private static void RefreshPostfix()
+        {
+            if (!Core.DeveloperMode) return;
+            try
+            {
+                var s = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
+                if (s == null) return;
+                if (s.refreshCount < _beforeRefreshCount)
+                    s.refreshCount = _beforeRefreshCount + (_beforeRefreshCount - s.refreshCount);
+            }
+            catch { }
         }
     }
 }
