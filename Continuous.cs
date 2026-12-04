@@ -44,8 +44,10 @@ namespace PvZFusionUdonCheats
                 var shooting = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
                 if (shooting != null)
                 {
-                    if (shooting._lucky < 99999f) shooting._lucky = 99999f;
-                    if (shooting.Lucky < 99999f) shooting.Lucky = 99999f;
+                    // Luck is tied to the lucky damage multiplier: pin to the mode cap
+                    // (maxLucky) so it is "nice" without turning plants into one-shots.
+                    if (shooting._lucky < shooting.maxLucky) shooting._lucky = shooting.maxLucky;
+                    if (shooting.Lucky < shooting.maxLucky) shooting.Lucky = shooting.maxLucky;
                     if (shooting.refreshCount < 999) shooting.refreshCount = 999;
                 }
             }
