@@ -23,7 +23,6 @@ namespace PvZFusionUdonCheats.Patches
             Type t = typeof(TravelCheatPatch);
             MethodInfo pre = AccessTools.Method(t, nameof(CapturePrefix));
             MethodInfo post = AccessTools.Method(t, nameof(InvertPostfix));
-            MethodInfo skip = AccessTools.Method(t, nameof(SkipPostfix));
 
             // Reroll
             PatchRunner.PatchAllOverloads(typeof(TravelData), "Refresh", pre, post);
@@ -31,9 +30,8 @@ namespace PvZFusionUdonCheats.Patches
             PatchRunner.PatchAllOverloads(typeof(TravelInvestMenu), "SelectBuff", pre, post);
             PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "SelectBuff", pre, post);
 
-            // Allow skip in zombie-modifier selection
-            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "RefeshOptions", null, skip);
-            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "SetDebuff", null, skip);
+            // Allow skip in zombie-modifier selection without disabling it for
+            // later rounds (do NOT touch withDebuff or force debuffNeedCount).
             MethodInfo skipPrefix = AccessTools.Method(t, nameof(SkipPrefix));
             PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "GiveUpBuff", skipPrefix, null);
             PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "Quit", skipPrefix, null);
@@ -81,19 +79,15 @@ namespace PvZFusionUdonCheats.Patches
             catch { }
         }
 
-        private static void SkipPostfix(TravelBuffMenu __instance)
-        {
-            if (!Core.DeveloperMode) return;
-            try { __instance.debuffNeedCount = 0; } catch { }
-        }
-
         private static void SkipPrefix(TravelBuffMenu __instance)
         {
             if (!Core.DeveloperMode) return;
             try
             {
+                // Clear the "currently picking debuff" flag + the required count
+                // only for THIS skip action; withDebuff is left untouched so the
+                // zombie-modifier picker keeps appearing every round until Skip.
                 __instance.isDebuff = false;
-                __instance.withDebuff = false;
                 __instance.debuffNeedCount = 0;
             }
             catch { }
