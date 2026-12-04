@@ -17,7 +17,6 @@ namespace PvZFusionUdonCheats
         public static void Apply()
         {
             if (Core.DeveloperMode) ApplySun(); // F5 now includes unlimited sun
-            if (Core.DeveloperMode) ApplyGodLuck();
             if (Core.NoCooldown) ApplyNoCooldown();
             if (Core.PlantsInvincible) ApplyClamp();
             if (Core.DeveloperMode || Core.ColumnPlant) ApplyBoardFlags();
@@ -34,20 +33,6 @@ namespace PvZFusionUdonCheats
                 if (b.theSun < SunCap) b.theSun = SunCap;
             }
             catch (Exception e) { LogOnce("Sun", e); }
-        }
-
-        private static void ApplyGodLuck()
-        {
-            // Luck removed (too OP) — only keep unlimited reroll.
-            try
-            {
-                var shooting = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
-                if (shooting != null)
-                {
-                    if (shooting.refreshCount < 999) shooting.refreshCount = 999;
-                }
-            }
-            catch (Exception e) { LogOnce("Reroll", e); }
         }
 
         private static void ApplyNoCooldown()

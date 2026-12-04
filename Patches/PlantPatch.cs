@@ -23,7 +23,6 @@ namespace PvZFusionUdonCheats.Patches
             PatchRunner.PatchAllOverloads(typeof(Plant), "DecreaseHealth", AccessTools.Method(t, nameof(DecreaseHealthPrefix)), null);
             PatchRunner.PatchAllOverloads(typeof(Plant), "ModifyHealth", AccessTools.Method(t, nameof(ModifyHealthPrefix)), null);
             PatchRunner.PatchAllOverloads(typeof(Plant), "Crashed", AccessTools.Method(t, nameof(CrashedPrefix)), null);
-            PatchRunner.PatchAllOverloads(typeof(Plant), "Die", AccessTools.Method(t, nameof(DiePrefix)), null);
         }
 
         private static void TakeDamagePrefix(Plant __instance, ref int damage)
@@ -53,26 +52,20 @@ namespace PvZFusionUdonCheats.Patches
             if (value < 0f) value = 0f;
         }
 
-        private static bool CrashedPrefix(Plant __instance)
+        private static bool CrashedPrefix(Plant __instance, Zombie zombie)
         {
             if (!Core.PlantsInvincible) return true;
+            // Fusion / Gods Evolved "consumes" ingredients via a crush-like effect
+            // with no zombie attached — never block that, or a ghost plant gets stuck.
+            if (zombie == null) return true;
             ClampAlive(__instance);
-            return false; // crush is an enemy insta-kill, not a self-destruct mechanic
+            return false; // block only real enemy crush (zombie != null)
         }
 
         private static void CapDamage(int hp, ref int damage)
         {
             if (hp > 0 && damage >= hp) damage = hp - 1;
             if (damage < 0) damage = 0;
-        }
-
-        private static bool DiePrefix(Plant __instance, PlantDieReason reason)
-        {
-            if (!Core.PlantsInvincible) return true;
-            if (reason == PlantDieReason.ByMix) return true; // allow fusion
-            if (__instance.dying) return true; // allow already-dying (self-destruct / expiry)
-            ClampAlive(__instance); // keep >=1 HP and clear death flags
-            return false; // block external insta-kill on a healthy plant
         }
 
         public static void ClampAlive(Plant p)
