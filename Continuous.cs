@@ -40,6 +40,19 @@ namespace PvZFusionUdonCheats
         {
             try
             {
+                // TGE (Rogue Shooting / The Gods Evolved): luck pinned to mode cap, unlimited reroll.
+                var shooting = Il2CppGameLevel.RogueShooting.ShootingManager.Instance;
+                if (shooting != null)
+                {
+                    if (shooting._lucky < shooting.maxLucky) shooting._lucky = shooting.maxLucky;
+                    if (shooting.refreshCount < 999) shooting.refreshCount = 999;
+                }
+            }
+            catch (Exception e) { LogOnce("GodLuck-TGE", e); }
+
+            try
+            {
+                // Odyssey/Travel luck.
                 TravelMgr mgr = TravelMgr.Instance;
                 if (mgr == null) return;
                 if (mgr.luckyStrike < 999f) mgr.luckyStrike = 999f;

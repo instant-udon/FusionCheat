@@ -23,6 +23,7 @@ namespace PvZFusionUdonCheats.Patches
             PatchRunner.PatchAllOverloads(typeof(Plant), "DecreaseHealth", AccessTools.Method(t, nameof(DecreaseHealthPrefix)), null);
             PatchRunner.PatchAllOverloads(typeof(Plant), "ModifyHealth", AccessTools.Method(t, nameof(ModifyHealthPrefix)), null);
             PatchRunner.PatchAllOverloads(typeof(Plant), "Crashed", AccessTools.Method(t, nameof(CrashedPrefix)), null);
+            PatchRunner.PatchAllOverloads(typeof(Plant), "Die", AccessTools.Method(t, nameof(DiePrefix)), null);
         }
 
         private static void TakeDamagePrefix(Plant __instance, ref int damage)
@@ -63,6 +64,15 @@ namespace PvZFusionUdonCheats.Patches
         {
             if (hp > 0 && damage >= hp) damage = hp - 1;
             if (damage < 0) damage = 0;
+        }
+
+        private static bool DiePrefix(Plant __instance, PlantDieReason reason)
+        {
+            if (!Core.PlantsInvincible) return true;
+            if (reason == PlantDieReason.ByMix) return true; // allow fusion
+            if (__instance.dying) return true; // allow already-dying (self-destruct / expiry)
+            ClampAlive(__instance); // keep >=1 HP and clear death flags
+            return false; // block external insta-kill (boss) on a healthy plant
         }
 
         public static void ClampAlive(Plant p)
