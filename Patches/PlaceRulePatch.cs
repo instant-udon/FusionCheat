@@ -52,7 +52,8 @@ namespace PvZFusionUdonCheats.Patches
                 int c = grid.theColumn, r = grid.theRow;
                 if (TypeMgr.DoubleBoxPlants(plantType))
                 {
-                    bool overlap = TitanAt(board, c - 1, r) || TitanAt(board, c + 1, r);
+                    // Tail-to-head is allowed (titan at c-1 or c+1); only the same head tile is blocked.
+                    bool overlap = TitanAt(board, c, r);
                     bool want = !overlap;
                     if (want != __result)
                         Log("titan " + plantType + " @" + c + "," + r + " -> " + (want ? "allowed" : "blocked (titan overlap)"));
