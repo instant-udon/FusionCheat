@@ -30,12 +30,18 @@ namespace PvZFusionUdonCheats.Patches
             PatchRunner.PatchAllOverloads(typeof(TravelInvestMenu), "SelectBuff", pre, post);
             PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "SelectBuff", pre, post);
 
-            // Allow skip in zombie-modifier selection without disabling it for
-            // later rounds (do NOT touch withDebuff or force debuffNeedCount).
-            MethodInfo skipPrefix = AccessTools.Method(t, nameof(SkipPrefix));
-            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "GiveUpBuff", skipPrefix, null);
-            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "Quit", skipPrefix, null);
-            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "OnBackEnter", skipPrefix, null);
+            // Odyssey reroll button: the counter grows instead of shrinking.
+            PatchRunner.PatchAllOverloads(typeof(TravelRefresh), "ModifyRefrashTimes", AccessTools.Method(t, nameof(ModifyRefrashPrefix)), null);
+
+            // Generic multiple-choice menus (Gods Evolved buffs, ...): after a reroll,
+            // the remaining count ends up higher than before (more use -> more rerolls).
+            PatchRunner.PatchAllOverloads(typeof(MultipleChoiceMenu), "Refresh",
+                AccessTools.Method(t, nameof(MenuRefreshPrefix)), AccessTools.Method(t, nameof(MenuRefreshPostfix)));
+
+            // Zombie-modifier skip: ONLY the explicit "give up" action is touched.
+            // Quit / OnBackEnter run as part of normal picking and must never alter
+            // debuffNeedCount (that cut the required picks from 2 to 1).
+            PatchRunner.PatchAllOverloads(typeof(TravelBuffMenu), "GiveUpBuff", AccessTools.Method(t, nameof(SkipPrefix)), null);
 
             // Direct money/point mutators: spend becomes gain, zombie points floored.
             MethodInfo getPoint = AccessTools.Method(t, nameof(GetPointPrefix));
@@ -75,6 +81,30 @@ namespace PvZFusionUdonCheats.Patches
                 if (GameAPP.theMoneyCount < _beforeMoneyCount)
                     GameAPP.theMoneyCount = _beforeMoneyCount + (_beforeMoneyCount - GameAPP.theMoneyCount);
                 if (GameAPP.theMoneyCount < HugeL) GameAPP.theMoneyCount = HugeL;
+            }
+            catch { }
+        }
+
+        private static void ModifyRefrashPrefix(ref int value)
+        {
+            if (!Core.DeveloperMode) return;
+            if (value < 0) value = -value;
+        }
+
+        private static void MenuRefreshPrefix(MultipleChoiceMenu __instance, bool first, out int __state)
+        {
+            __state = -1;
+            if (!Core.DeveloperMode || first) return;
+            try { __state = __instance.refreshCount; } catch { }
+        }
+
+        private static void MenuRefreshPostfix(MultipleChoiceMenu __instance, bool first, int __state)
+        {
+            if (!Core.DeveloperMode || first || __state < 0) return;
+            try
+            {
+                int want = __state + 1;
+                if (__instance.refreshCount < want) __instance.refreshCount = want;
             }
             catch { }
         }

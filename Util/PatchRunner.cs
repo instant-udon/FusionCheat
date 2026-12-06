@@ -35,14 +35,14 @@ namespace PvZFusionUdonCheats.Util
             return ok;
         }
 
-        public static bool PatchMethod(Type type, MethodInfo method, MethodInfo prefix, MethodInfo postfix)
+        public static bool PatchMethod(Type type, MethodInfo method, MethodInfo prefix, MethodInfo postfix, bool log = true)
         {
             try
             {
                 HarmonyLib.HarmonyMethod hp = prefix != null ? new HarmonyLib.HarmonyMethod(prefix) : null;
                 HarmonyLib.HarmonyMethod hpo = postfix != null ? new HarmonyLib.HarmonyMethod(postfix) : null;
                 Harmony.Patch(method, hp, hpo);
-                MelonLogger.Msg("Patched " + type.Name + "." + method.Name);
+                if (log) MelonLogger.Msg("Patched " + type.Name + "." + method.Name);
                 return true;
             }
             catch (Exception e)

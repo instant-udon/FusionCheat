@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
@@ -16,6 +16,7 @@ namespace PvZFusionUdonCheats
         public static void Update()
         {
             if (!Input.GetKey(KeyCode.F7)) return;
+            Patches.HotkeyGuard.Bypass = true; // let our own F7+number reads through the guard
             try
             {
                 BucketType? t = null;
@@ -38,6 +39,7 @@ namespace PvZFusionUdonCheats
             {
                 MelonLogger.Warning("[MetalDrop] " + e.GetType().Name + ": " + e.Message);
             }
+            finally { Patches.HotkeyGuard.Bypass = false; }
         }
 
         private static void Drop(BucketType type)
@@ -55,3 +57,4 @@ namespace PvZFusionUdonCheats
         }
     }
 }
+

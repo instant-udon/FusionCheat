@@ -1,8 +1,8 @@
-# PvZ Fusion Cheat
+﻿# PvZ Fusion Cheat
 
 A MelonLoader cheat / utility mod for **Plants vs. Zombies: Fusion**.
 
-> ⚠️ **Built for PvZ Fusion `4.0.5`.**
+> ⚠️ **Built for PvZ Fusion `4.2` (game files in the same folder as MelonLoader).**
 > It may not work correctly on other game versions — the patches target the exact
 > class / method / field names of that build.
 > Give this repo a star if you like it ❤️
@@ -25,11 +25,11 @@ That's it — the mod is a single self-contained DLL.
 | Key | Feature | Description |
 |-----|---------|-------------|
 | `F2` | No Cooldown | Seed cards and tools (Glove / Hammer / Shovel) are always ready. |
-| `F3` | Plants HP >= 1 | Plants can't die from normal damage — HP can drop but never below 1. Self-destruct / explode / lifetime mechanics still work. |
+| `F3` | Plants cannot die | HP is capped at 1: damage can lower it but never kill the plant (enemy crush is blocked too). Self-destructing plants, fusion and Gods Evolved are not affected. |
 | `F4` | Column Plant | Enables the column-plant board flag. |
-| `F5` | **Cheater** | Dev mode + free plant selection + unlock all Odyssey plants + unlimited sun (999,999,999) + Odyssey shop economy (buying / rerolling **adds** points instead of spending, >= 50k points per zombie kill, zombie modifiers can be skipped in Purgatory). |
+| `F5` | **Cheater** | Dev mode + free plant selection + unlock all Odyssey plants + unlimited sun / bean / coin + max sun cap + reroll that grows the more you use it (Gods Evolved, Odyssey, ...) + Odyssey shop economy (buying / rerolling **adds** points instead of spending, >= 50k points per zombie kill, zombie modifiers can still be skipped). |
 | `F6` | Modifier Search ⚠️ *unstable* | Read-only "glass" window (uGUI) listing every Odyssey modifier, searchable. |
-| `F7` + `0`-`9` | Drop Metal Object | Hold `F7` and press a number to spawn a metal object at the mouse cursor (see list below). |
+| `F7` + `0`-`9` | Drop Metal Object | Hold `F7` and press a number to spawn a metal object at the mouse cursor (see list below). While `F7` is held the game's letter/number hotkeys (shovel, glove, ...) are paused. |
 | `Insert` | Help ⚠️ *unstable* | Toggles the help overlay. |
 
 > `F1` (Unlimited Sun) was merged into `F5` and removed.
@@ -56,7 +56,7 @@ That's it — the mod is a single self-contained DLL.
 Requirements: **.NET 6 SDK**, plus the `MelonLoader\net6` and `MelonLoader\Il2CppAssemblies`
 folders from your game install.
 
-1. Open `PvZFusion_UdonCheats.csproj` and set `<GameDir>` to your game's `Game Files` folder.
+1. Open `PvZFusion_UdonCheats.csproj` and set `<GameDir>` to your game folder (the one containing `MelonLoader` and `Mods`).
 2. Run:
    ```bash
    dotnet build -c Debug
@@ -72,3 +72,4 @@ folders from your game install.
 ## License
 
 MIT
+

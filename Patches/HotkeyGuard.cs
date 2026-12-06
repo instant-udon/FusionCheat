@@ -35,15 +35,22 @@ namespace PvZFusionUdonCheats.Patches
             }
         }
 
+        /// <summary>Set by the mod itself while it reads keys, so its own F7+number combo is not blocked.</summary>
+        public static bool Bypass;
+
         private static bool BlockPrefix(KeyCode key, ref bool __result)
         {
-            if (!F6Window.Visible) return true;
-            if (IsGameplayHotkey(key))
-            {
-                __result = false;
-                return false;
-            }
-            return true;
+            if (Bypass || !IsGameplayHotkey(key)) return true;
+            if (!F6Window.Visible && !F7Held()) return true;
+            __result = false;
+            return false;
+        }
+
+        // Uses the string overload of Input.GetKey, which is NOT patched (no recursion).
+        private static bool F7Held()
+        {
+            try { return Input.GetKey("f7"); }
+            catch { return false; }
         }
 
         private static bool IsGameplayHotkey(KeyCode key)

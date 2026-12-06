@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using Il2Cpp;
 using MelonLoader;
 using PvZFusionUdonCheats.Patches;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(PvZFusionUdonCheats.Core), "PvZ Fusion Cheat", "1.1.0", "Cline")]
+[assembly: MelonInfo(typeof(PvZFusionUdonCheats.Core), "PvZ Fusion Cheat", "1.2.0", "Cline")]
 [assembly: MelonGame("LanPiaoPiao", "PlantsVsZombiesRH")]
 
 namespace PvZFusionUdonCheats
@@ -38,7 +38,7 @@ namespace PvZFusionUdonCheats
                 MelonLogger.Error("Patch init error: " + e);
             }
             MelonLogger.Msg(ModName + " ready.");
-            MelonLogger.Msg("F2 No Cooldown | F3 Plants HP>=1 | F4 Column Plant | F5 Cheater | F6 Modifier Editor | Insert Help");
+            MelonLogger.Msg("F2 No Cooldown | F3 Plants cannot die | F4 Column Plant | F5 Cheater | F6 Modifier Editor | F7+N Metal drop (hotkeys paused) | Insert Help");
         }
 
         public override void OnUpdate()
@@ -46,7 +46,7 @@ namespace PvZFusionUdonCheats
             try
             {
                 HandleKey(KeyCode.F2, ref NoCooldown, "No Cooldown");
-                HandleKey(KeyCode.F3, ref PlantsInvincible, "Plants HP>=1 (Invincible)");
+                HandleKey(KeyCode.F3, ref PlantsInvincible, "Plants cannot die (HP>=1)");
                 HandleKey(KeyCode.F4, ref ColumnPlant, "Column Plant");
                 HandleKey(KeyCode.F5, ref DeveloperMode, "Cheater");
                 if (Input.GetKeyDown(KeyCode.Insert)) _showHelp = !_showHelp;
@@ -104,11 +104,11 @@ namespace PvZFusionUdonCheats
                 {
                     "=== " + ModName + " ===",
                     "[F2] No Cooldown                " + On(NoCooldown),
-                    "[F3] Plants HP>=1               " + On(PlantsInvincible),
+                    "[F3] Plants cannot die (HP>=1)" + On(PlantsInvincible),
                     "[F4] Column Plant               " + On(ColumnPlant),
                     "[F5] Cheater                     " + On(DeveloperMode),
                     "[F6] Modifier Search             " + On(F6Window.Visible),
-                    "[F7]+0-9 Drop metal object",
+                    "[F7]+0-9 Drop metal object (game hotkeys paused while held)",
                     "[Insert] Toggle this help",
                 };
                 foreach (string line in lines)
@@ -140,3 +140,4 @@ namespace PvZFusionUdonCheats
         }
     }
 }
+
