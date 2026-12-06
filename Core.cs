@@ -28,10 +28,13 @@ namespace PvZFusionUdonCheats
             MelonLogger.Msg(ModName + " initializing...");
             try
             {
-                PlantPatch.Apply();
+                // Debug switch: UserData\UdonCheats.off lists groups to skip
+                // (plant, subclass, travel, hotkey, continuous). Used to bisect crashes.
+                LoadOffList();
+                if (!Off("plant")) PlantPatch.Apply();
                 FusionPatch.Apply();
-                TravelCheatPatch.Apply();
-                HotkeyGuard.Apply();
+                if (!Off("travel")) TravelCheatPatch.Apply();
+                if (!Off("hotkey")) HotkeyGuard.Apply();
             }
             catch (Exception e)
             {
@@ -41,8 +44,38 @@ namespace PvZFusionUdonCheats
             MelonLogger.Msg("F2 No Cooldown | F3 Plants cannot die | F4 Column Plant | F5 Cheater | F6 Modifier Editor | F7+N Metal drop (hotkeys paused) | Insert Help");
         }
 
+        private static string _off = "";
+
+        private static void LoadOffList()
+        {
+            try
+            {
+                string p = System.IO.Path.Combine(MelonLoader.Utils.MelonEnvironment.UserDataDirectory, "UdonCheats.off");
+                if (System.IO.File.Exists(p)) _off = System.IO.File.ReadAllText(p).ToLowerInvariant();
+                if (_off.Length > 0) MelonLogger.Warning("[Debug] disabled groups: " + _off.Trim());
+            }
+            catch { }
+        }
+
+        public static bool Off(string group)
+        {
+            return _off.Contains(group + " ") || _off.Contains(group + "\n") || _off.Trim() == group;
+        }
+
+        // Parses "key=lo-hi" from the debug file.
+        public static void Range(string key, ref int lo, ref int hi)
+        {
+            try
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(_off, key + @"=(\d+)-(\d+)");
+                if (m.Success) { lo = int.Parse(m.Groups[1].Value); hi = int.Parse(m.Groups[2].Value); }
+            }
+            catch { }
+        }
+
         public override void OnUpdate()
         {
+            if (Off("update")) return;
             try
             {
                 HandleKey(KeyCode.F2, ref NoCooldown, "No Cooldown");
@@ -84,6 +117,7 @@ namespace PvZFusionUdonCheats
 
         public override void OnLateUpdate()
         {
+            if (Off("continuous")) return;
             try { Continuous.Apply(); }
             catch (Exception e) { MelonLogger.Error("OnLateUpdate error: " + e); }
         }

@@ -29,7 +29,9 @@ namespace PvZFusionUdonCheats.Patches
 
             PatchRunner.PatchAllOverloads(typeof(Plant), "Crashed", AccessTools.Method(t, nameof(CrashedPrefix)), null);
 
-            PatchSubclassOverrides(t, post);
+            // Patching plant SUBCLASS overrides crashes the 4.2 runtime (coreclr AV right
+            // after load, even for a single method), so it is opt-in for debugging only.
+            if (Core.Off("subclass-on")) PatchSubclassOverrides(t, post);
         }
 
         // Many plant subclasses override TakeDamage / DecreaseHealth with their own
@@ -38,7 +40,8 @@ namespace PvZFusionUdonCheats.Patches
         {
             MethodInfo takeDmg = AccessTools.Method(t, nameof(TakeDamagePrefix));
             MethodInfo decHp = AccessTools.Method(t, nameof(DecreaseHealthPrefix));
-            int ok = 0, fail = 0;
+            int ok = 0, fail = 0, idx = -1, lo = 0, hi = int.MaxValue;
+            Core.Range("sub", ref lo, ref hi); // debug bisect: "sub=10-20" in UdonCheats.off
             try
             {
                 foreach (Type sub in typeof(Plant).Assembly.GetTypes())
@@ -55,6 +58,9 @@ namespace PvZFusionUdonCheats.Patches
                         if (ps.Length == 0 || ps[0].ParameterType != typeof(int)) continue;
                         if (pre == decHp && ps[0].Name != "value") continue;
                         if (pre == takeDmg && ps[0].Name != "damage") continue;
+                        idx++;
+                        if (idx < lo || idx > hi) continue;
+                        if (lo > 0 || hi < int.MaxValue) MelonLoader.MelonLogger.Msg("[sub] #" + idx + " " + sub.Name + "." + m.Name + "(" + ps[0].Name + ")");
                         if (PatchRunner.PatchMethod(sub, m, pre, post, false)) ok++; else fail++;
                     }
                 }
@@ -119,3 +125,4 @@ namespace PvZFusionUdonCheats.Patches
         }
     }
 }
+
