@@ -38,19 +38,49 @@ namespace PvZFusionUdonCheats.Patches
             }
         }
 
-        private static void SqueezePostfix(BoardGrid grid, PlantType plantType, ref bool __result)
+        // A titan at column c covers tiles c (action tile, left) and c+1 (right, zombie side).
+        // Rules:
+        //  * placing a titan: the left tile is judged by the game's other rules; the right
+        //    tile is ignored (may be occupied by a normal plant or be off-board), but a
+        //    titan may not overlap a neighbouring titan (one at c-1 or c+1).
+        //  * placing a normal plant on the right half of a titan is allowed.
+        private static void SqueezePostfix(Board board, BoardGrid grid, PlantType plantType, ref bool __result)
         {
             try
             {
-                if (!Core.TitanSqueeze) return;
-                bool titan = TypeMgr.DoubleBoxPlants(plantType);
-                if (titan && !__result)
+                if (!Core.TitanSqueeze || grid == null) return;
+                int c = grid.theColumn, r = grid.theRow;
+                if (TypeMgr.DoubleBoxPlants(plantType))
+                {
+                    bool overlap = TitanAt(board, c - 1, r) || TitanAt(board, c + 1, r);
+                    bool want = !overlap;
+                    if (want != __result)
+                        Log("titan " + plantType + " @" + c + "," + r + " -> " + (want ? "allowed" : "blocked (titan overlap)"));
+                    __result = want;
+                }
+                else if (!__result && TitanAt(board, c - 1, r) && !TitanAt(board, c, r))
                 {
                     __result = true;
-                    Log("squeeze: allowed " + plantType + " at col " + (grid != null ? grid.theColumn : -1) + " row " + (grid != null ? grid.theRow : -1));
+                    Log("normal " + plantType + " @" + c + "," + r + " -> allowed on titan right half");
                 }
             }
             catch { }
+        }
+
+        private static bool TitanAt(Board board, int column, int row)
+        {
+            try
+            {
+                if (board == null || board.gridSystem == null || column < 0) return false;
+                BoardGrid g = board.gridSystem.GetGrid(column, row);
+                if (g == null || g.plantList == null) return false;
+                foreach (Plant p in g.plantList)
+                {
+                    if (p != null && !p.dying && TypeMgr.DoubleBoxPlants(p.thePlantType)) return true;
+                }
+            }
+            catch { }
+            return false;
         }
 
         private static void SetPlantPrefix(int newColumn, int newRow, PlantType theSeedType, Plant targetPlant)

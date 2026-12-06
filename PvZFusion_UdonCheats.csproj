@@ -14,7 +14,7 @@
     <NoWarn>CS0436;CS0108;CS0114;CS0649;MSB3277</NoWarn>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <!-- ===== EDIT THIS to your game's "Game Files" folder ===== -->
-    <GameDir>D:\Games</GameDir>
+    <GameDir>D:\Games\PvZ4.2</GameDir>
     <Il2CppDir>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppDir>
     <MlDir>$(GameDir)\MelonLoader\net6</MlDir>
   </PropertyGroup>

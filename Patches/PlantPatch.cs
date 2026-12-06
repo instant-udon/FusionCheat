@@ -29,6 +29,11 @@ namespace PvZFusionUdonCheats.Patches
 
             PatchRunner.PatchAllOverloads(typeof(Plant), "Crashed", AccessTools.Method(t, nameof(CrashedPrefix)), null);
 
+            // HP already forced to 0 by some effect -> keep the plant alive.
+            PatchRunner.PatchAllOverloads(typeof(Plant), "ResolveZeroHealth", AccessTools.Method(t, nameof(ZeroHealthPrefix)), null);
+            // Direct kills: block enemy-type reasons only; also logs reasons for diagnosis.
+            PatchRunner.PatchAllOverloads(typeof(Plant), "Die", AccessTools.Method(t, nameof(DiePrefix)), null);
+
             // Patching plant SUBCLASS overrides crashes the 4.2 runtime (coreclr AV right
             // after load, even for a single method), so it is opt-in for debugging only.
             if (Core.Off("subclass-on")) PatchSubclassOverrides(t, post);
@@ -108,8 +113,50 @@ namespace PvZFusionUdonCheats.Patches
         private static bool CrashedPrefix(Plant __instance, Zombie zombie)
         {
             if (!Core.PlantsInvincible) return true;
+            if (_dieLogs < 60 && !Core.Off("diag"))
+            {
+                _dieLogs++;
+                try { MelonLoader.MelonLogger.Msg("[Crashed] " + __instance.thePlantType + " zombie=" + (zombie != null ? zombie.theZombieType.ToString() : "null")); } catch { }
+            }
             if (zombie == null) return true;
             return false;
+        }
+
+        private static int _dieLogs;
+
+        private static bool ZeroHealthPrefix(Plant __instance)
+        {
+            if (!Core.PlantsInvincible) return true;
+            try
+            {
+                if (__instance == null || __instance.dying || __instance.isCrashed) return true;
+                if (__instance.thePlantHealth < 1) __instance.thePlantHealth = 1;
+                return false; // skip the "health reached zero" resolution
+            }
+            catch { return true; }
+        }
+
+        // Block only enemy-style death reasons. Default / ByMix / ByShovel / BySelf / ... are
+        // used by self-destruct, fusion, shovel etc. and must keep working.
+        private static bool DiePrefix(Plant __instance, Plant.DieReason reason)
+        {
+            try
+            {
+                if (Core.PlantsInvincible && _dieLogs < 60 && !Core.Off("diag"))
+                {
+                    _dieLogs++;
+                    MelonLoader.MelonLogger.Msg("[Die] " + __instance.thePlantType + " reason=" + reason
+                        + " hp=" + __instance.thePlantHealth + "/" + __instance.thePlantMaxHealth);
+                }
+                if (!Core.PlantsInvincible || __instance == null) return true;
+                if (reason == Plant.DieReason.Crash || reason == Plant.DieReason.CrashInWater || reason == Plant.DieReason.Wheel)
+                {
+                    if (__instance.thePlantHealth < 1) __instance.thePlantHealth = 1;
+                    return false;
+                }
+            }
+            catch { }
+            return true;
         }
 
         private static void Cap(Plant p, ref int damage)
@@ -125,4 +172,5 @@ namespace PvZFusionUdonCheats.Patches
         }
     }
 }
+
 
