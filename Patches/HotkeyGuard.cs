@@ -38,8 +38,30 @@ namespace PvZFusionUdonCheats.Patches
         /// <summary>Set by the mod itself while it reads keys, so its own F7+number combo is not blocked.</summary>
         public static bool Bypass;
 
+        private static int _modLogs;
+
+        private static bool IsModifier(KeyCode k)
+        {
+            return k == KeyCode.LeftControl || k == KeyCode.RightControl || k == KeyCode.LeftShift
+                || k == KeyCode.RightShift || k == KeyCode.LeftAlt || k == KeyCode.RightAlt;
+        }
+
         private static bool BlockPrefix(KeyCode key, ref bool __result)
         {
+            if (!Bypass && _modLogs < 40 && IsModifier(key) && !Core.Off("diag"))
+            {
+                try
+                {
+                    var m = Il2Cpp.Mouse.Instance;
+                    bool holding = m != null && (m.thePlantTypeOnMouse != Il2Cpp.PlantType.Nothing || m.theCardOnMouse != null);
+                    if (holding)
+                    {
+                        _modLogs++;
+                        MelonLoader.MelonLogger.Msg("[Keys] game queried " + key + " while holding a card (" + m.thePlantTypeOnMouse + ")");
+                    }
+                }
+                catch { }
+            }
             if (Bypass || !IsGameplayHotkey(key)) return true;
             if (!F6Window.Visible && !F7Held()) return true;
             __result = false;

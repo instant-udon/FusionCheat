@@ -18,6 +18,7 @@ namespace PvZFusionUdonCheats
         public static bool PlantsInvincible; // F3: HP can drop but never below 1 from normal damage
         public static bool ColumnPlant;     // F4
         public static bool DeveloperMode;   // F5: dev mode + select plants + unlock all Odyssey plants
+        public static bool TitanSqueeze = true; // F8: titan (double-box) plants only need their LEFT tile
 
         private static bool _showHelp;
         private static float _hudUntil;
@@ -35,6 +36,7 @@ namespace PvZFusionUdonCheats
                 FusionPatch.Apply();
                 if (!Off("travel")) TravelCheatPatch.Apply();
                 if (!Off("hotkey")) HotkeyGuard.Apply();
+                if (!Off("place")) PlaceRulePatch.Apply();
             }
             catch (Exception e)
             {
@@ -82,6 +84,7 @@ namespace PvZFusionUdonCheats
                 HandleKey(KeyCode.F3, ref PlantsInvincible, "Plants cannot die (HP>=1)");
                 HandleKey(KeyCode.F4, ref ColumnPlant, "Column Plant");
                 HandleKey(KeyCode.F5, ref DeveloperMode, "Cheater");
+                HandleKey(KeyCode.F8, ref TitanSqueeze, "Titan squeeze (1-tile)");
                 if (Input.GetKeyDown(KeyCode.Insert)) _showHelp = !_showHelp;
                 HandleF6();
             }
@@ -143,6 +146,7 @@ namespace PvZFusionUdonCheats
                     "[F5] Cheater                     " + On(DeveloperMode),
                     "[F6] Modifier Search             " + On(F6Window.Visible),
                     "[F7]+0-9 Drop metal object (game hotkeys paused while held)",
+                    "[F8] Titan squeeze (1-tile)       " + On(TitanSqueeze),
                     "[Insert] Toggle this help",
                 };
                 foreach (string line in lines)
